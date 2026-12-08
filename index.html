@@ -1829,5 +1829,56 @@ html.lite-motion .hero-heart-stardust circle:nth-child(n+49){display:none}
 .card:not(.perf-cover-hidden) > :is(.date,.names,.subtitle,.open-wrap) { opacity:1!important;visibility:visible!important;filter:none!important; }
 @media(prefers-reduced-motion:reduce) { .cover-photo { transition:none; } }
 </style>
+
+<style id="phone-cover-legibility">
+/* Readable essentials: never depend on transparent text or animated gold fills. */
+.card > .date, .card > .names, .card > .subtitle {
+ color:#fff!important; -webkit-text-fill-color:#fff!important;
+ background:none!important; background-clip:border-box!important;
+ -webkit-background-clip:border-box!important;
+ text-shadow:0 1px 3px #000,0 2px 12px #000!important;
+ filter:none!important; animation:none!important; transition:none!important;
+ line-height:1.35!important;
+}
+.card:not(.perf-cover-hidden) > .date,
+.card:not(.perf-cover-hidden) > .names,
+.card:not(.perf-cover-hidden) > .subtitle { opacity:1!important;visibility:visible!important; }
+.card > .date {
+ font-family:'Montserrat',Arial,sans-serif;
+ font-size:clamp(14px,3.8vw,18px)!important;
+ font-weight:500!important; letter-spacing:.16em!important;
+ top:max(20px,calc(env(safe-area-inset-top,0px) + 12px))!important;
+}
+.card > .names {
+ font-size:clamp(24px,6vw,34px)!important;
+ font-weight:600!important; letter-spacing:.10em!important;
+ padding-inline:12px; white-space:normal; text-wrap:balance;
+}
+.card > .subtitle {
+ font-size:clamp(15px,3.8vw,19px)!important;
+ font-weight:500!important; letter-spacing:.10em!important;
+}
+@supports(font-size:1cqw) {
+ .card > .date { font-size:clamp(14px,3.8cqw,18px)!important; }
+ .card > .names { font-size:clamp(24px,6cqw,34px)!important; }
+ .card > .subtitle { font-size:clamp(15px,3.8cqw,19px)!important; }
+}
+/* Shade only the text zones strongly; keep the couple clear in the middle. */
+.cover::before {
+ background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.68) 12%,rgba(0,0,0,.16) 28%,rgba(0,0,0,.08) 58%,rgba(0,0,0,.72) 76%,rgba(0,0,0,.94) 100%)!important;
+}
+@media(orientation:landscape) and (max-height:520px) {
+ .card > .date { top:max(8px,env(safe-area-inset-top,0px))!important;font-size:14px!important; }
+ .card > .save { top:14%!important;font-size:clamp(28px,9cqh,42px)!important; }
+ .card > .names { font-size:24px!important; }
+}
+@media(prefers-contrast:more) {
+ .cover::before { background:linear-gradient(180deg,#000e 0%,#000b 22%,#0003 45%,#0005 58%,#000e 76%,#000 100%)!important; }
+ .card > .date,.card > .names,.card > .subtitle { font-weight:600!important; }
+}
+@media(forced-colors:active) {
+ .card > .date,.card > .names,.card > .subtitle { color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;background:Canvas!important;text-shadow:none!important; }
+}
+</style>
 </body>
 </html>
