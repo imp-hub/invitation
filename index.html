@@ -1880,5 +1880,30 @@ html.lite-motion .hero-heart-stardust circle:nth-child(n+49){display:none}
  .card > .date,.card > .names,.card > .subtitle { color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;background:Canvas!important;text-shadow:none!important; }
 }
 </style>
+
+<style id="section-page-scrolling">
+/* Only the three main invitation pages are snap destinations. */
+#invitation {
+ scroll-snap-type:y mandatory!important;
+ scroll-padding:0!important;
+ overscroll-behavior-y:contain;
+}
+#invitation .inside { padding-bottom:0!important; }
+#invitation .inside > .invitation-hero,
+#invitation .later-effects > .family-story-slide,
+#invitation .later-effects > .date-slide {
+ scroll-snap-align:start!important;
+ scroll-snap-stop:always!important;
+ scroll-margin:0!important;
+ flex-shrink:0;
+ min-height:var(--slide-height,100dvh);
+}
+/* Family, venue and schedule blocks stay together on their parent page. */
+#invitation .family-story-slide section,
+#invitation .date-slide section {
+ scroll-snap-align:none!important;
+ scroll-snap-stop:normal!important;
+}
+</style>
 </body>
 </html>
